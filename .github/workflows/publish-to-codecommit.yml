@@ -34,6 +34,8 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           path: github
+          # Full history, to find the files deleted since the last publish.
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Assume the AWS role
@@ -61,12 +63,33 @@ jobs:
           test -d github/content/en-us
           test -d github/locales
 
-          # Excluded paths are neither copied nor deleted.
-          rsync --archive --delete \
+          # Add and update files. Files that exist only in CodeCommit are kept.
+          rsync --archive \
             --exclude='/.git/' \
             --exclude='/.github/' \
             --exclude='/Config' \
             github/ codecommit/
+
+      - name: Delete the files deleted in GitHub since the last publish
+        run: |
+          # Each publish records its GitHub commit in the CodeCommit message.
+          published="Published from https://github.com/${GITHUB_REPOSITORY}/commit/"
+          last_sha="$(git -C codecommit log -1 --format=%B --fixed-strings --grep="$published" \
+            | sed -n "s|^${published}\([0-9a-f]\{40\}\)\$|\1|p" | head -n 1)"
+
+          if [ -z "$last_sha" ]; then
+            echo "::notice::No earlier publish found in CodeCommit. No files deleted."
+            exit 0
+          fi
+          if ! git -C github cat-file -e "${last_sha}^{commit}"; then
+            echo "::warning::Last published commit ${last_sha} is not in the GitHub history. No files deleted."
+            exit 0
+          fi
+
+          # --no-renames reports a rename as a deletion and an addition.
+          git -C github diff --name-only --no-renames --diff-filter=D -z "$last_sha" HEAD \
+            -- . ':(exclude).github' ':(exclude)Config' \
+            | xargs -0 -r git -C codecommit --literal-pathspecs rm --quiet --ignore-unmatch --
 
       - name: Commit and push
         env:
