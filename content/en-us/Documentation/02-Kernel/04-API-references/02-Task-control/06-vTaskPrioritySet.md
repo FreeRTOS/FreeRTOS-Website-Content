@@ -36,6 +36,8 @@ A context switch will occur before the function returns if the priority being se
 
   The priority to which the task will be set. Priorities are asserted to be less than `configMAX_PRIORITIES`. 
   If `configASSERT` is undefined, priorities are silently capped at (`configMAX_PRIORITIES` - 1).
+  If you want to use priority 0 (`tskIDLE_PRIORITY`), your task may have to share time with [the idle task](Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/15-Idle-task).
+  For more information see [Task Priorities](https://freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/03-Task-priorities).
 
 
 **Example usage:**
