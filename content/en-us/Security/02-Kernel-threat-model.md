@@ -310,3 +310,21 @@ The following threats should be mitigated by the application:
     Mitigation - The application writer must ensure no untrusted code executes
     in the above mentioned callbacks. One option is to disable hooks using
     configuration constants.
+
+9. Memory shared between untrusted unprivileged tasks
+
+    An unprivileged task can access only its own stack and the memory regions that the application writer
+    grants it access to. The application writer can grant more than one unprivileged task write access
+    to the same memory region. Any of those tasks can then change data in that region at any time, even
+    while another task is running a system call that uses the data. For example, if a task makes a system
+    call and its parameters are stored in a memory region that more than one task has write access to,
+    another of those tasks can change a parameter, or the memory that a pointer parameter points to,
+    after the kernel validates it, which causes the kernel to act on a value that it never validated.
+
+    The kernel does not stop the other tasks that share a memory region from changing data in it.
+    This includes system call parameters stored in that memory.
+
+    Mitigation- Do not grant unprivileged tasks that don't trust each other write access to the same
+    memory region. Treat all tasks that share access to a memory region as one trust domain.
+    To pass data between untrusted tasks, use kernel objects such as queues, stream buffers or message
+    buffers. Never pass memory that another untrusted task can write as a system call parameter.
