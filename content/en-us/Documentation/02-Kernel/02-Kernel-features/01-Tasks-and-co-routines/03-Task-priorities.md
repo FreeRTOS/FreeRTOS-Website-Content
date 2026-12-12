@@ -32,6 +32,13 @@ be kept to the minimum value actually necessary.
 
 Low priority numbers denote low priority tasks. The [idle task](/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/15-Idle-task) has priority zero (tskIDLE\_PRIORITY).
 
+If an application task also uses `tskIDLE_PRIORITY`, it is possible for interleaving or starvation to occur depending on your configuration.
+When using time slicing and round-robin scheduling, the idle task and the application task will be interleaved.
+When using cooperative scheduling (no time slicing + round robin), the application task will dominate and the idle-task will starve.
+For some applications the idle task must not yield or be starved - see [Idle Task](/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/15-Idle-task).
+It is possible to effectively disable the idle-task, but this can affect scheduling in unexpected ways - see [configIDLE\_SHOULD\_YIELD](/Documentation/02-Kernel/03-Supported-devices/02-Customization#configidle_should_yield).
+Rather than competing with the idle task, it may preferable to hook into the idle task - see [Idle Task Hook](/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/15-Idle-task#the-idle-task-hook).
+
 The FreeRTOS scheduler ensures that tasks in the Ready or Running [state](/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/02-Task-states) will always
 be given processor (CPU) time in preference to tasks of a lower priority that are also in the ready state.
 In other words, the task placed into the Running state is always the highest priority task that is able to run.
