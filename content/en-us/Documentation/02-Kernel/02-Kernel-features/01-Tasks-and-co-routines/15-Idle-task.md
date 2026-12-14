@@ -29,9 +29,7 @@ The idle task has no other active functions so can legitimately be starved of mi
 other conditions.
 
 It is possible for application tasks to share the idle task priority (tskIDLE\_PRIORITY).
-See the configIDLE\_SHOULD\_YIELD [configuration parameter](/Documentation/02-Kernel/03-Supported-devices/02-Customization) for information on how this
-behaviour can be configured.
-
+See [Task Priorities](/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/03-Task-priorities) for more information.
 
 ---
 
