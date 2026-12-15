@@ -82,7 +82,7 @@ use [xTaskCreateRestricted()](/Documentation/02-Kernel/04-API-references/13-Free
   are asserted to be less than configMAX\_PRIORITIES. If configASSERT is undefined, priorities are silently capped
   at (configMAX\_PRIORITIES - 1).
   Special consideration should be taken when using priority 0 (`tskIDLE_PRIORITY`).
-  For more information see [Task Priorities](Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/03-Task-priorities).
+  For more information see [Task Priorities](/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/03-Task-priorities).
 
 + *pxCreatedTask*
 
