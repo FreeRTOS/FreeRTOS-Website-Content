@@ -25,6 +25,10 @@ criteria applies to that library.
 
 See all [library categories](/Documentation/03-Libraries/01-Library-overview/01-All-libraries/)
 
+## Security
+
+**Security notice:** FreeRTOS Lab projects are provided "as is" and are not formally released. They are not recommended for production use. The FreeRTOS team will patch security issues reported in Lab projects, but CVE identifiers will not be issued for them. Please see the SECURITY.md in each Lab repository for how to report an issue.
+
 ## Libraries
 
 ```jsx
