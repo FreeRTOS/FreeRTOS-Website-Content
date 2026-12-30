@@ -1,0 +1,44 @@
+name: Check markdown
+
+# The website build compiles every .md file under content/ as MDX. MDX treats
+# { } and < > in text as JavaScript and JSX, and has no indented code blocks,
+# so a file that is valid Markdown can still fail the build. This check
+# compiles the content the same way, so those errors show up on the pull
+# request instead of in the website build.
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-markdown-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mdx:
+    name: Compile content as MDX
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: .github/mdx-check/package-lock.json
+
+      - name: Install the checker
+        working-directory: .github/mdx-check
+        run: npm ci --ignore-scripts
+
+      - name: Compile the content
+        run: node .github/mdx-check/check-mdx.mjs content

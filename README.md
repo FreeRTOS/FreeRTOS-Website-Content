@@ -19,6 +19,21 @@
 ## Content Update Workflow
 For contributing content and creating a Pull Request please refer to the instructions [here](CONTRIBUTING.md).
 
+### Markdown checks
+
+The website build compiles every `.md` file under `content` as MDX, which is stricter than plain Markdown. Pull requests run the *Check markdown* workflow, which compiles the content the same way and reports the file and line of any error. Two common causes:
+
+* Code indented by four spaces. MDX does not support indented code blocks, so put code in a fenced block (three backticks).
+* A `{`, `}` or `<` in normal text. MDX reads these as JavaScript and JSX, so put them in backticks or a fenced block.
+
+To run the check locally, with Node.js 24:
+
+```
+cd .github/mdx-check
+npm ci
+npm run check
+```
+
 ## License Summary
 
 This content is licensed under the Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) License. See the [LICENSE](LICENSE) file.
